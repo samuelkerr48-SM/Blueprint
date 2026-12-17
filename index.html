@@ -451,6 +451,27 @@ body.tmode [data-act=edittech],body.tmode [data-act=togglefocus],body.tmode [dat
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style id="bp-ed">.fwgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.fwgrid{grid-template-columns:1fr}}
+.fwopt{display:flex;flex-direction:column;gap:4px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;font:inherit;cursor:pointer;color:inherit}
+.fwopt b{color:var(--navy);font-size:15px}.fwopt span{font-size:13px;color:var(--muted)}
+.fwopt:hover{border-color:var(--blue)}.fwopt.on{border-color:var(--navy);background:var(--b50);box-shadow:inset 0 0 0 1px var(--navy)}
+</style><script>window.BP_EDITION="vtlm";
+/* Blueprint: framework switch (VTLM 2.0 / science of learning – AERO). Shared records, two pages. */
+(function(){
+ var ED=window.BP_EDITION;
+ try{var p=localStorage.getItem("cdp_edition");if((p==="vtlm"||p==="sol")&&p!==ED){window.BP_REDIRECTING=true;document.documentElement.style.visibility="hidden";location.replace(p==="sol"?"sol.html":"./");}}catch(e){}
+})();
+function frameworkSettingsHTML(){
+ var ed=window.BP_EDITION;
+ var opt=function(id,n,d){return '<button type="button" class="fwopt '+(ed===id?"on":"")+'" data-fw="'+id+'" aria-pressed="'+(ed===id)+'"><b>'+n+(ed===id?" ✓":"")+'</b><span>'+d+'</span></button>'};
+ return '<div class="card" style="margin-top:14px"><h2>Teaching framework</h2>'+
+ '<p class="small muted" style="margin-top:0">Choose how Blueprint organises its techniques, focus areas and resources. Your teachers, coaching records, playbook and settings stay the same when you switch.</p>'+
+ '<div class="fwgrid">'+opt("vtlm","VTLM 2.0","The Victorian Teaching and Learning Model 2.0: its elements and practices, PCMS and the department’s guides.")+
+ opt("sol","Science of learning (AERO)","For schools across Australia: how learning happens, organised with AERO’s model and practice guides.")+'</div></div>';
+}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fw]");if(!b)return;e.preventDefault();e.stopPropagation();
+ var id=b.dataset.fw;if(id===window.BP_EDITION)return;try{localStorage.setItem("cdp_edition",id)}catch(x){}location.href=id==="sol"?"sol.html":"./";},true);
+</script>
 </head>
 <body>
 <header class="top">
@@ -1489,6 +1510,7 @@ function settingsHTML(){
  const lb=LS.get(KEYS.backup,0), pb=settings.playbook||[];
  return `<div class="row"><button class="btn alt sm" data-go="more">← More</button></div><h1 style="margin-top:10px">Settings</h1>
  <p class="lead">Your school’s branding, playbook, SharePoint saving and backups. Everything you add lives in this browser – download a backup file regularly.</p>
+ ${frameworkSettingsHTML()}
  ${brandingHTML()}
  ${simpleSettingsHTML()}
  ${focusSettingsHTML()}
